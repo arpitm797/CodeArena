@@ -1,6 +1,6 @@
-# Codeforce
+# CodeArena
 
-Codeforce is a programming practice and contest app built with Next.js, Prisma, and PostgreSQL.
+CodeArena is a programming practice and contest app built with Next.js, Prisma, and PostgreSQL.
 
 ## Run locally
 
