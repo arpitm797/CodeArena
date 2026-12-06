@@ -1,57 +1,54 @@
 import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../generated/prisma/client";
+import { hashPassword } from "../lib/passwords";
+import catalog from "./problem-catalog.json";
 
 const connectionString = process.env.DATABASE_URL;
+if (!connectionString) throw new Error("DATABASE_URL is not defined");
 
-if (!connectionString) {
-  throw new Error("DATABASE_URL is not defined");
-}
-
-const adapter = new PrismaPg({
-  connectionString,
-});
-
-const prisma = new PrismaClient({
-  adapter,
-});
+const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 
 async function main() {
-  // Remove existing test cases
-  await prisma.testCase.deleteMany();
+  const passwordHash = await hashPassword("CodeArenaDemo123!");
+  await prisma.user.upsert({
+    where: { email: "demo@codearena.dev" },
+    update: { name: "Demo User", passwordHash },
+    create: { name: "Demo User", email: "demo@codearena.dev", passwordHash },
+  });
 
-  // Find existing problems
-  const problems = await prisma.problem.findMany();
+  const activeTitles = catalog.map((problem) => problem.title);
+  await prisma.problem.updateMany({
+    where: { title: { notIn: activeTitles } },
+    data: { isActive: false },
+  });
 
-  const twoSum = problems.find(
-    (problem) => problem.title === "Two Sum"
-  );
+  for (const problem of catalog) {
+    const existing = await prisma.problem.findFirst({ where: { title: problem.title } });
+    const data = {
+      title: problem.title,
+      description: problem.description,
+      difficulty: problem.difficulty,
+      isActive: true,
+      sampleInput: problem.testCases[0]?.input ?? null,
+      sampleOutput: problem.testCases[0]?.expectedOutput ?? null,
+    };
+    const record = existing
+      ? await prisma.problem.update({ where: { id: existing.id }, data })
+      : await prisma.problem.create({ data });
 
-  if (twoSum) {
+    await prisma.testCase.deleteMany({ where: { problemId: record.id } });
     await prisma.testCase.createMany({
-      data: [
-        {
-          input: "2 7",
-          expectedOutput: "9",
-          problemId: twoSum.id,
-        },
-        {
-          input: "10 20",
-          expectedOutput: "30",
-          problemId: twoSum.id,
-        },
-      ],
+      data: problem.testCases.map((testCase) => ({ ...testCase, problemId: record.id })),
     });
   }
 
-  console.log("Test cases seeded successfully!");
+  console.log("Demo account and four-problem catalog are ready.");
 }
 
 main()
   .catch((error) => {
     console.error(error);
-    process.exit(1);
+    process.exitCode = 1;
   })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+  .finally(async () => prisma.$disconnect());

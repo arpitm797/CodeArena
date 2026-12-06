@@ -1,18 +1,16 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { runInDocker } from "@/lib/docker-runner";
+import { getCurrentUser } from "@/lib/auth";
 
 const submitSchema = z.object({
   problemId: z.number(),
+  contestId: z.number().optional(),
+  participantName: z.string().min(1).max(30).optional(),
   language: z.enum(["javascript", "python", "cpp"]),
   code: z.string().min(1, "Code cannot be empty"),
 });
-
-const languageIds = {
-  javascript: 63,
-  python: 71,
-  cpp: 54,
-};
 
 export async function POST(request: Request) {
   try {
@@ -31,7 +29,13 @@ export async function POST(request: Request) {
       );
     }
 
-    const { problemId, language, code } = result.data;
+    const {
+      problemId,
+      contestId,
+      participantName,
+      language,
+      code,
+    } = result.data;
 
     // Get problem and test cases
     const problem = await prisma.problem.findUnique({
@@ -65,33 +69,82 @@ export async function POST(request: Request) {
       );
     }
 
-    const languageId = languageIds[language];
+    // Validate the contest window if this is a contest submission
+    if (contestId !== undefined) {
+      const contest = await prisma.contest.findUnique({
+        where: {
+          id: contestId,
+        },
+        include: {
+          problems: {
+            where: {
+              problemId,
+            },
+          },
+        },
+      });
+
+      if (!contest) {
+        return NextResponse.json(
+          {
+            error: "Contest not found",
+          },
+          {
+            status: 404,
+          }
+        );
+      }
+
+      if (contest.problems.length === 0) {
+        return NextResponse.json(
+          {
+            error: "Problem is not part of this contest",
+          },
+          {
+            status: 400,
+          }
+        );
+      }
+
+      const now = new Date();
+
+      if (now < contest.startTime) {
+        return NextResponse.json(
+          {
+            error: "Contest has not started yet",
+          },
+          {
+            status: 400,
+          }
+        );
+      }
+
+      if (now > contest.endTime) {
+        return NextResponse.json(
+          {
+            error: "Contest has already ended",
+          },
+          {
+            status: 400,
+          }
+        );
+      }
+    }
 
     let finalStatus = "Accepted";
 
     // Run code against every test case
     for (const testCase of problem.testCases) {
-      const judgeResponse = await fetch(
-        `${process.env.JUDGE0_URL}/submissions?wait=true`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            source_code: code,
-            language_id: languageId,
-            stdin: testCase.input,
-          }),
-        }
-      );
-
-      if (!judgeResponse.ok) {
-        finalStatus = "Execution Service Error";
-        break;
+      let judgeResult;
+      try {
+        judgeResult = await runInDocker(language, code, testCase.input);
+      } catch (error) {
+        console.error("Code submission execution failed:", error);
+        return NextResponse.json(
+          { error: error instanceof Error ? error.message : "Docker could not execute this submission." },
+          { status: 503 }
+        );
       }
-
-      const judgeResult = await judgeResponse.json();
 
       // Runtime error / compilation error / timeout
       if (judgeResult.status?.id !== 3) {
@@ -115,9 +168,13 @@ export async function POST(request: Request) {
     }
 
     // Save submission
+    const user = await getCurrentUser();
     const submission = await prisma.submission.create({
       data: {
         problemId,
+        contestId: contestId ?? null,
+        participantName: user?.name || participantName?.trim() || "guest",
+        userId: user?.id ?? null,
         language,
         code,
         status: finalStatus,

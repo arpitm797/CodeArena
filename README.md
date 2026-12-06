@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Codeforce
 
-## Getting Started
+Codeforce is a programming practice and contest app built with Next.js, Prisma, and PostgreSQL.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install and start Docker Desktop. Verify `docker info` succeeds.
+2. Copy `.env.example` to `.env` and set `DATABASE_URL`.
+3. Apply the database migrations and generate the Prisma client:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   ```bash
+   npx prisma migrate deploy
+   npx prisma generate
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. Sync the active problem catalog and create the demo account without clearing contest or submission data:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm run sync:catalog
+   npm run seed:demo
+   ```
 
-## Learn More
+5. Start the app:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open `http://localhost:3000`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Demo account
 
-## Deploy on Vercel
+- Email: `demo@codearena.dev`
+- Password: `CodeArenaDemo123!`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Sign-up is also available at `/signup`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+In production, set `SESSION_SECRET` to a long, random secret. Local development uses a built-in development-only fallback when it is unset.
+
+Code execution runs in a fresh Docker container for each request. The first run for a language pulls its runtime image automatically.

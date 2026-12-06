@@ -12,9 +12,23 @@ model Problem {
   title       String
   description String
   difficulty  String
+  isActive    Boolean  @default(true)
+  sampleInput  String?
+  sampleOutput String?
   createdAt   DateTime @default(now())
 
   testCases   TestCase[]
+  submissions Submission[]
+  contests    ContestProblem[]
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+
   submissions Submission[]
 }
 
@@ -27,13 +41,42 @@ model TestCase {
   problem Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
 }
 
-model Submission {
-  id        Int      @id @default(autoincrement())
-  problemId Int
-  language  String
-  code      String
-  status    String
-  createdAt DateTime @default(now())
+model Contest {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  startTime   DateTime
+  endTime     DateTime
+  createdAt   DateTime @default(now())
 
+  problems    ContestProblem[]
+  submissions Submission[]
+}
+
+model ContestProblem {
+  contestId Int
+  problemId Int
+  order     Int
+  points    Int      @default(100)
+
+  contest Contest @relation(fields: [contestId], references: [id], onDelete: Cascade)
   problem Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+
+  @@id([contestId, problemId])
+}
+
+model Submission {
+  id              Int      @id @default(autoincrement())
+  problemId       Int
+  contestId       Int?
+  participantName String   @default("guest")
+  userId          Int?
+  language        String
+  code            String
+  status          String
+  createdAt       DateTime @default(now())
+
+  problem Problem  @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  contest Contest? @relation(fields: [contestId], references: [id], onDelete: SetNull)
+  user    User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
 }

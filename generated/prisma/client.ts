@@ -47,10 +47,25 @@ export { Prisma }
  */
 export type Problem = Prisma.ProblemModel
 /**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
+/**
  * Model TestCase
  * 
  */
 export type TestCase = Prisma.TestCaseModel
+/**
+ * Model Contest
+ * 
+ */
+export type Contest = Prisma.ContestModel
+/**
+ * Model ContestProblem
+ * 
+ */
+export type ContestProblem = Prisma.ContestProblemModel
 /**
  * Model Submission
  * 

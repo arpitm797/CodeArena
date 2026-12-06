@@ -29,16 +29,23 @@ export type AggregateSubmission = {
 export type SubmissionAvgAggregateOutputType = {
   id: number | null
   problemId: number | null
+  contestId: number | null
+  userId: number | null
 }
 
 export type SubmissionSumAggregateOutputType = {
   id: number | null
   problemId: number | null
+  contestId: number | null
+  userId: number | null
 }
 
 export type SubmissionMinAggregateOutputType = {
   id: number | null
   problemId: number | null
+  contestId: number | null
+  participantName: string | null
+  userId: number | null
   language: string | null
   code: string | null
   status: string | null
@@ -48,6 +55,9 @@ export type SubmissionMinAggregateOutputType = {
 export type SubmissionMaxAggregateOutputType = {
   id: number | null
   problemId: number | null
+  contestId: number | null
+  participantName: string | null
+  userId: number | null
   language: string | null
   code: string | null
   status: string | null
@@ -57,6 +67,9 @@ export type SubmissionMaxAggregateOutputType = {
 export type SubmissionCountAggregateOutputType = {
   id: number
   problemId: number
+  contestId: number
+  participantName: number
+  userId: number
   language: number
   code: number
   status: number
@@ -68,16 +81,23 @@ export type SubmissionCountAggregateOutputType = {
 export type SubmissionAvgAggregateInputType = {
   id?: true
   problemId?: true
+  contestId?: true
+  userId?: true
 }
 
 export type SubmissionSumAggregateInputType = {
   id?: true
   problemId?: true
+  contestId?: true
+  userId?: true
 }
 
 export type SubmissionMinAggregateInputType = {
   id?: true
   problemId?: true
+  contestId?: true
+  participantName?: true
+  userId?: true
   language?: true
   code?: true
   status?: true
@@ -87,6 +107,9 @@ export type SubmissionMinAggregateInputType = {
 export type SubmissionMaxAggregateInputType = {
   id?: true
   problemId?: true
+  contestId?: true
+  participantName?: true
+  userId?: true
   language?: true
   code?: true
   status?: true
@@ -96,6 +119,9 @@ export type SubmissionMaxAggregateInputType = {
 export type SubmissionCountAggregateInputType = {
   id?: true
   problemId?: true
+  contestId?: true
+  participantName?: true
+  userId?: true
   language?: true
   code?: true
   status?: true
@@ -192,6 +218,9 @@ export type SubmissionGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type SubmissionGroupByOutputType = {
   id: number
   problemId: number
+  contestId: number | null
+  participantName: string
+  userId: number | null
   language: string
   code: string
   status: string
@@ -224,21 +253,31 @@ export type SubmissionWhereInput = {
   NOT?: Prisma.SubmissionWhereInput | Prisma.SubmissionWhereInput[]
   id?: Prisma.IntFilter<"Submission"> | number
   problemId?: Prisma.IntFilter<"Submission"> | number
+  contestId?: Prisma.IntNullableFilter<"Submission"> | number | null
+  participantName?: Prisma.StringFilter<"Submission"> | string
+  userId?: Prisma.IntNullableFilter<"Submission"> | number | null
   language?: Prisma.StringFilter<"Submission"> | string
   code?: Prisma.StringFilter<"Submission"> | string
   status?: Prisma.StringFilter<"Submission"> | string
   createdAt?: Prisma.DateTimeFilter<"Submission"> | Date | string
   problem?: Prisma.XOR<Prisma.ProblemScalarRelationFilter, Prisma.ProblemWhereInput>
+  contest?: Prisma.XOR<Prisma.ContestNullableScalarRelationFilter, Prisma.ContestWhereInput> | null
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type SubmissionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   problemId?: Prisma.SortOrder
+  contestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  participantName?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   language?: Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   problem?: Prisma.ProblemOrderByWithRelationInput
+  contest?: Prisma.ContestOrderByWithRelationInput
+  user?: Prisma.UserOrderByWithRelationInput
 }
 
 export type SubmissionWhereUniqueInput = Prisma.AtLeast<{
@@ -247,16 +286,24 @@ export type SubmissionWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.SubmissionWhereInput[]
   NOT?: Prisma.SubmissionWhereInput | Prisma.SubmissionWhereInput[]
   problemId?: Prisma.IntFilter<"Submission"> | number
+  contestId?: Prisma.IntNullableFilter<"Submission"> | number | null
+  participantName?: Prisma.StringFilter<"Submission"> | string
+  userId?: Prisma.IntNullableFilter<"Submission"> | number | null
   language?: Prisma.StringFilter<"Submission"> | string
   code?: Prisma.StringFilter<"Submission"> | string
   status?: Prisma.StringFilter<"Submission"> | string
   createdAt?: Prisma.DateTimeFilter<"Submission"> | Date | string
   problem?: Prisma.XOR<Prisma.ProblemScalarRelationFilter, Prisma.ProblemWhereInput>
+  contest?: Prisma.XOR<Prisma.ContestNullableScalarRelationFilter, Prisma.ContestWhereInput> | null
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
 export type SubmissionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   problemId?: Prisma.SortOrder
+  contestId?: Prisma.SortOrderInput | Prisma.SortOrder
+  participantName?: Prisma.SortOrder
+  userId?: Prisma.SortOrderInput | Prisma.SortOrder
   language?: Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -274,6 +321,9 @@ export type SubmissionScalarWhereWithAggregatesInput = {
   NOT?: Prisma.SubmissionScalarWhereWithAggregatesInput | Prisma.SubmissionScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Submission"> | number
   problemId?: Prisma.IntWithAggregatesFilter<"Submission"> | number
+  contestId?: Prisma.IntNullableWithAggregatesFilter<"Submission"> | number | null
+  participantName?: Prisma.StringWithAggregatesFilter<"Submission"> | string
+  userId?: Prisma.IntNullableWithAggregatesFilter<"Submission"> | number | null
   language?: Prisma.StringWithAggregatesFilter<"Submission"> | string
   code?: Prisma.StringWithAggregatesFilter<"Submission"> | string
   status?: Prisma.StringWithAggregatesFilter<"Submission"> | string
@@ -281,16 +331,22 @@ export type SubmissionScalarWhereWithAggregatesInput = {
 }
 
 export type SubmissionCreateInput = {
+  participantName?: string
   language: string
   code: string
   status: string
   createdAt?: Date | string
   problem: Prisma.ProblemCreateNestedOneWithoutSubmissionsInput
+  contest?: Prisma.ContestCreateNestedOneWithoutSubmissionsInput
+  user?: Prisma.UserCreateNestedOneWithoutSubmissionsInput
 }
 
 export type SubmissionUncheckedCreateInput = {
   id?: number
   problemId: number
+  contestId?: number | null
+  participantName?: string
+  userId?: number | null
   language: string
   code: string
   status: string
@@ -298,16 +354,22 @@ export type SubmissionUncheckedCreateInput = {
 }
 
 export type SubmissionUpdateInput = {
+  participantName?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   problem?: Prisma.ProblemUpdateOneRequiredWithoutSubmissionsNestedInput
+  contest?: Prisma.ContestUpdateOneWithoutSubmissionsNestedInput
+  user?: Prisma.UserUpdateOneWithoutSubmissionsNestedInput
 }
 
 export type SubmissionUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   problemId?: Prisma.IntFieldUpdateOperationsInput | number
+  contestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  participantName?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -317,6 +379,9 @@ export type SubmissionUncheckedUpdateInput = {
 export type SubmissionCreateManyInput = {
   id?: number
   problemId: number
+  contestId?: number | null
+  participantName?: string
+  userId?: number | null
   language: string
   code: string
   status: string
@@ -324,6 +389,7 @@ export type SubmissionCreateManyInput = {
 }
 
 export type SubmissionUpdateManyMutationInput = {
+  participantName?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -333,6 +399,9 @@ export type SubmissionUpdateManyMutationInput = {
 export type SubmissionUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   problemId?: Prisma.IntFieldUpdateOperationsInput | number
+  contestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  participantName?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -352,6 +421,9 @@ export type SubmissionOrderByRelationAggregateInput = {
 export type SubmissionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   problemId?: Prisma.SortOrder
+  contestId?: Prisma.SortOrder
+  participantName?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   language?: Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -361,11 +433,16 @@ export type SubmissionCountOrderByAggregateInput = {
 export type SubmissionAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   problemId?: Prisma.SortOrder
+  contestId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type SubmissionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   problemId?: Prisma.SortOrder
+  contestId?: Prisma.SortOrder
+  participantName?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   language?: Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -375,6 +452,9 @@ export type SubmissionMaxOrderByAggregateInput = {
 export type SubmissionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   problemId?: Prisma.SortOrder
+  contestId?: Prisma.SortOrder
+  participantName?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   language?: Prisma.SortOrder
   code?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -384,6 +464,8 @@ export type SubmissionMinOrderByAggregateInput = {
 export type SubmissionSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   problemId?: Prisma.SortOrder
+  contestId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type SubmissionCreateNestedManyWithoutProblemInput = {
@@ -428,15 +510,113 @@ export type SubmissionUncheckedUpdateManyWithoutProblemNestedInput = {
   deleteMany?: Prisma.SubmissionScalarWhereInput | Prisma.SubmissionScalarWhereInput[]
 }
 
+export type SubmissionCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutUserInput, Prisma.SubmissionUncheckedCreateWithoutUserInput> | Prisma.SubmissionCreateWithoutUserInput[] | Prisma.SubmissionUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutUserInput | Prisma.SubmissionCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.SubmissionCreateManyUserInputEnvelope
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+}
+
+export type SubmissionUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutUserInput, Prisma.SubmissionUncheckedCreateWithoutUserInput> | Prisma.SubmissionCreateWithoutUserInput[] | Prisma.SubmissionUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutUserInput | Prisma.SubmissionCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.SubmissionCreateManyUserInputEnvelope
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+}
+
+export type SubmissionUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutUserInput, Prisma.SubmissionUncheckedCreateWithoutUserInput> | Prisma.SubmissionCreateWithoutUserInput[] | Prisma.SubmissionUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutUserInput | Prisma.SubmissionCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.SubmissionUpsertWithWhereUniqueWithoutUserInput | Prisma.SubmissionUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.SubmissionCreateManyUserInputEnvelope
+  set?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  disconnect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  delete?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  update?: Prisma.SubmissionUpdateWithWhereUniqueWithoutUserInput | Prisma.SubmissionUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.SubmissionUpdateManyWithWhereWithoutUserInput | Prisma.SubmissionUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.SubmissionScalarWhereInput | Prisma.SubmissionScalarWhereInput[]
+}
+
+export type SubmissionUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutUserInput, Prisma.SubmissionUncheckedCreateWithoutUserInput> | Prisma.SubmissionCreateWithoutUserInput[] | Prisma.SubmissionUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutUserInput | Prisma.SubmissionCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.SubmissionUpsertWithWhereUniqueWithoutUserInput | Prisma.SubmissionUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.SubmissionCreateManyUserInputEnvelope
+  set?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  disconnect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  delete?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  update?: Prisma.SubmissionUpdateWithWhereUniqueWithoutUserInput | Prisma.SubmissionUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.SubmissionUpdateManyWithWhereWithoutUserInput | Prisma.SubmissionUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.SubmissionScalarWhereInput | Prisma.SubmissionScalarWhereInput[]
+}
+
+export type SubmissionCreateNestedManyWithoutContestInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutContestInput, Prisma.SubmissionUncheckedCreateWithoutContestInput> | Prisma.SubmissionCreateWithoutContestInput[] | Prisma.SubmissionUncheckedCreateWithoutContestInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutContestInput | Prisma.SubmissionCreateOrConnectWithoutContestInput[]
+  createMany?: Prisma.SubmissionCreateManyContestInputEnvelope
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+}
+
+export type SubmissionUncheckedCreateNestedManyWithoutContestInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutContestInput, Prisma.SubmissionUncheckedCreateWithoutContestInput> | Prisma.SubmissionCreateWithoutContestInput[] | Prisma.SubmissionUncheckedCreateWithoutContestInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutContestInput | Prisma.SubmissionCreateOrConnectWithoutContestInput[]
+  createMany?: Prisma.SubmissionCreateManyContestInputEnvelope
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+}
+
+export type SubmissionUpdateManyWithoutContestNestedInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutContestInput, Prisma.SubmissionUncheckedCreateWithoutContestInput> | Prisma.SubmissionCreateWithoutContestInput[] | Prisma.SubmissionUncheckedCreateWithoutContestInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutContestInput | Prisma.SubmissionCreateOrConnectWithoutContestInput[]
+  upsert?: Prisma.SubmissionUpsertWithWhereUniqueWithoutContestInput | Prisma.SubmissionUpsertWithWhereUniqueWithoutContestInput[]
+  createMany?: Prisma.SubmissionCreateManyContestInputEnvelope
+  set?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  disconnect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  delete?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  update?: Prisma.SubmissionUpdateWithWhereUniqueWithoutContestInput | Prisma.SubmissionUpdateWithWhereUniqueWithoutContestInput[]
+  updateMany?: Prisma.SubmissionUpdateManyWithWhereWithoutContestInput | Prisma.SubmissionUpdateManyWithWhereWithoutContestInput[]
+  deleteMany?: Prisma.SubmissionScalarWhereInput | Prisma.SubmissionScalarWhereInput[]
+}
+
+export type SubmissionUncheckedUpdateManyWithoutContestNestedInput = {
+  create?: Prisma.XOR<Prisma.SubmissionCreateWithoutContestInput, Prisma.SubmissionUncheckedCreateWithoutContestInput> | Prisma.SubmissionCreateWithoutContestInput[] | Prisma.SubmissionUncheckedCreateWithoutContestInput[]
+  connectOrCreate?: Prisma.SubmissionCreateOrConnectWithoutContestInput | Prisma.SubmissionCreateOrConnectWithoutContestInput[]
+  upsert?: Prisma.SubmissionUpsertWithWhereUniqueWithoutContestInput | Prisma.SubmissionUpsertWithWhereUniqueWithoutContestInput[]
+  createMany?: Prisma.SubmissionCreateManyContestInputEnvelope
+  set?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  disconnect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  delete?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  connect?: Prisma.SubmissionWhereUniqueInput | Prisma.SubmissionWhereUniqueInput[]
+  update?: Prisma.SubmissionUpdateWithWhereUniqueWithoutContestInput | Prisma.SubmissionUpdateWithWhereUniqueWithoutContestInput[]
+  updateMany?: Prisma.SubmissionUpdateManyWithWhereWithoutContestInput | Prisma.SubmissionUpdateManyWithWhereWithoutContestInput[]
+  deleteMany?: Prisma.SubmissionScalarWhereInput | Prisma.SubmissionScalarWhereInput[]
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type SubmissionCreateWithoutProblemInput = {
+  participantName?: string
   language: string
   code: string
   status: string
   createdAt?: Date | string
+  contest?: Prisma.ContestCreateNestedOneWithoutSubmissionsInput
+  user?: Prisma.UserCreateNestedOneWithoutSubmissionsInput
 }
 
 export type SubmissionUncheckedCreateWithoutProblemInput = {
   id?: number
+  contestId?: number | null
+  participantName?: string
+  userId?: number | null
   language: string
   code: string
   status: string
@@ -475,14 +655,114 @@ export type SubmissionScalarWhereInput = {
   NOT?: Prisma.SubmissionScalarWhereInput | Prisma.SubmissionScalarWhereInput[]
   id?: Prisma.IntFilter<"Submission"> | number
   problemId?: Prisma.IntFilter<"Submission"> | number
+  contestId?: Prisma.IntNullableFilter<"Submission"> | number | null
+  participantName?: Prisma.StringFilter<"Submission"> | string
+  userId?: Prisma.IntNullableFilter<"Submission"> | number | null
   language?: Prisma.StringFilter<"Submission"> | string
   code?: Prisma.StringFilter<"Submission"> | string
   status?: Prisma.StringFilter<"Submission"> | string
   createdAt?: Prisma.DateTimeFilter<"Submission"> | Date | string
 }
 
+export type SubmissionCreateWithoutUserInput = {
+  participantName?: string
+  language: string
+  code: string
+  status: string
+  createdAt?: Date | string
+  problem: Prisma.ProblemCreateNestedOneWithoutSubmissionsInput
+  contest?: Prisma.ContestCreateNestedOneWithoutSubmissionsInput
+}
+
+export type SubmissionUncheckedCreateWithoutUserInput = {
+  id?: number
+  problemId: number
+  contestId?: number | null
+  participantName?: string
+  language: string
+  code: string
+  status: string
+  createdAt?: Date | string
+}
+
+export type SubmissionCreateOrConnectWithoutUserInput = {
+  where: Prisma.SubmissionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SubmissionCreateWithoutUserInput, Prisma.SubmissionUncheckedCreateWithoutUserInput>
+}
+
+export type SubmissionCreateManyUserInputEnvelope = {
+  data: Prisma.SubmissionCreateManyUserInput | Prisma.SubmissionCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type SubmissionUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.SubmissionWhereUniqueInput
+  update: Prisma.XOR<Prisma.SubmissionUpdateWithoutUserInput, Prisma.SubmissionUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.SubmissionCreateWithoutUserInput, Prisma.SubmissionUncheckedCreateWithoutUserInput>
+}
+
+export type SubmissionUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.SubmissionWhereUniqueInput
+  data: Prisma.XOR<Prisma.SubmissionUpdateWithoutUserInput, Prisma.SubmissionUncheckedUpdateWithoutUserInput>
+}
+
+export type SubmissionUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.SubmissionScalarWhereInput
+  data: Prisma.XOR<Prisma.SubmissionUpdateManyMutationInput, Prisma.SubmissionUncheckedUpdateManyWithoutUserInput>
+}
+
+export type SubmissionCreateWithoutContestInput = {
+  participantName?: string
+  language: string
+  code: string
+  status: string
+  createdAt?: Date | string
+  problem: Prisma.ProblemCreateNestedOneWithoutSubmissionsInput
+  user?: Prisma.UserCreateNestedOneWithoutSubmissionsInput
+}
+
+export type SubmissionUncheckedCreateWithoutContestInput = {
+  id?: number
+  problemId: number
+  participantName?: string
+  userId?: number | null
+  language: string
+  code: string
+  status: string
+  createdAt?: Date | string
+}
+
+export type SubmissionCreateOrConnectWithoutContestInput = {
+  where: Prisma.SubmissionWhereUniqueInput
+  create: Prisma.XOR<Prisma.SubmissionCreateWithoutContestInput, Prisma.SubmissionUncheckedCreateWithoutContestInput>
+}
+
+export type SubmissionCreateManyContestInputEnvelope = {
+  data: Prisma.SubmissionCreateManyContestInput | Prisma.SubmissionCreateManyContestInput[]
+  skipDuplicates?: boolean
+}
+
+export type SubmissionUpsertWithWhereUniqueWithoutContestInput = {
+  where: Prisma.SubmissionWhereUniqueInput
+  update: Prisma.XOR<Prisma.SubmissionUpdateWithoutContestInput, Prisma.SubmissionUncheckedUpdateWithoutContestInput>
+  create: Prisma.XOR<Prisma.SubmissionCreateWithoutContestInput, Prisma.SubmissionUncheckedCreateWithoutContestInput>
+}
+
+export type SubmissionUpdateWithWhereUniqueWithoutContestInput = {
+  where: Prisma.SubmissionWhereUniqueInput
+  data: Prisma.XOR<Prisma.SubmissionUpdateWithoutContestInput, Prisma.SubmissionUncheckedUpdateWithoutContestInput>
+}
+
+export type SubmissionUpdateManyWithWhereWithoutContestInput = {
+  where: Prisma.SubmissionScalarWhereInput
+  data: Prisma.XOR<Prisma.SubmissionUpdateManyMutationInput, Prisma.SubmissionUncheckedUpdateManyWithoutContestInput>
+}
+
 export type SubmissionCreateManyProblemInput = {
   id?: number
+  contestId?: number | null
+  participantName?: string
+  userId?: number | null
   language: string
   code: string
   status: string
@@ -490,14 +770,20 @@ export type SubmissionCreateManyProblemInput = {
 }
 
 export type SubmissionUpdateWithoutProblemInput = {
+  participantName?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  contest?: Prisma.ContestUpdateOneWithoutSubmissionsNestedInput
+  user?: Prisma.UserUpdateOneWithoutSubmissionsNestedInput
 }
 
 export type SubmissionUncheckedUpdateWithoutProblemInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  contestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  participantName?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -506,6 +792,95 @@ export type SubmissionUncheckedUpdateWithoutProblemInput = {
 
 export type SubmissionUncheckedUpdateManyWithoutProblemInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  contestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  participantName?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SubmissionCreateManyUserInput = {
+  id?: number
+  problemId: number
+  contestId?: number | null
+  participantName?: string
+  language: string
+  code: string
+  status: string
+  createdAt?: Date | string
+}
+
+export type SubmissionUpdateWithoutUserInput = {
+  participantName?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  problem?: Prisma.ProblemUpdateOneRequiredWithoutSubmissionsNestedInput
+  contest?: Prisma.ContestUpdateOneWithoutSubmissionsNestedInput
+}
+
+export type SubmissionUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  problemId?: Prisma.IntFieldUpdateOperationsInput | number
+  contestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  participantName?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SubmissionUncheckedUpdateManyWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  problemId?: Prisma.IntFieldUpdateOperationsInput | number
+  contestId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  participantName?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SubmissionCreateManyContestInput = {
+  id?: number
+  problemId: number
+  participantName?: string
+  userId?: number | null
+  language: string
+  code: string
+  status: string
+  createdAt?: Date | string
+}
+
+export type SubmissionUpdateWithoutContestInput = {
+  participantName?: Prisma.StringFieldUpdateOperationsInput | string
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  problem?: Prisma.ProblemUpdateOneRequiredWithoutSubmissionsNestedInput
+  user?: Prisma.UserUpdateOneWithoutSubmissionsNestedInput
+}
+
+export type SubmissionUncheckedUpdateWithoutContestInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  problemId?: Prisma.IntFieldUpdateOperationsInput | number
+  participantName?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  language?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type SubmissionUncheckedUpdateManyWithoutContestInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  problemId?: Prisma.IntFieldUpdateOperationsInput | number
+  participantName?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   language?: Prisma.StringFieldUpdateOperationsInput | string
   code?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -517,61 +892,90 @@ export type SubmissionUncheckedUpdateManyWithoutProblemInput = {
 export type SubmissionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   problemId?: boolean
+  contestId?: boolean
+  participantName?: boolean
+  userId?: boolean
   language?: boolean
   code?: boolean
   status?: boolean
   createdAt?: boolean
   problem?: boolean | Prisma.ProblemDefaultArgs<ExtArgs>
+  contest?: boolean | Prisma.Submission$contestArgs<ExtArgs>
+  user?: boolean | Prisma.Submission$userArgs<ExtArgs>
 }, ExtArgs["result"]["submission"]>
 
 export type SubmissionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   problemId?: boolean
+  contestId?: boolean
+  participantName?: boolean
+  userId?: boolean
   language?: boolean
   code?: boolean
   status?: boolean
   createdAt?: boolean
   problem?: boolean | Prisma.ProblemDefaultArgs<ExtArgs>
+  contest?: boolean | Prisma.Submission$contestArgs<ExtArgs>
+  user?: boolean | Prisma.Submission$userArgs<ExtArgs>
 }, ExtArgs["result"]["submission"]>
 
 export type SubmissionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   problemId?: boolean
+  contestId?: boolean
+  participantName?: boolean
+  userId?: boolean
   language?: boolean
   code?: boolean
   status?: boolean
   createdAt?: boolean
   problem?: boolean | Prisma.ProblemDefaultArgs<ExtArgs>
+  contest?: boolean | Prisma.Submission$contestArgs<ExtArgs>
+  user?: boolean | Prisma.Submission$userArgs<ExtArgs>
 }, ExtArgs["result"]["submission"]>
 
 export type SubmissionSelectScalar = {
   id?: boolean
   problemId?: boolean
+  contestId?: boolean
+  participantName?: boolean
+  userId?: boolean
   language?: boolean
   code?: boolean
   status?: boolean
   createdAt?: boolean
 }
 
-export type SubmissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "problemId" | "language" | "code" | "status" | "createdAt", ExtArgs["result"]["submission"]>
+export type SubmissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "problemId" | "contestId" | "participantName" | "userId" | "language" | "code" | "status" | "createdAt", ExtArgs["result"]["submission"]>
 export type SubmissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   problem?: boolean | Prisma.ProblemDefaultArgs<ExtArgs>
+  contest?: boolean | Prisma.Submission$contestArgs<ExtArgs>
+  user?: boolean | Prisma.Submission$userArgs<ExtArgs>
 }
 export type SubmissionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   problem?: boolean | Prisma.ProblemDefaultArgs<ExtArgs>
+  contest?: boolean | Prisma.Submission$contestArgs<ExtArgs>
+  user?: boolean | Prisma.Submission$userArgs<ExtArgs>
 }
 export type SubmissionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   problem?: boolean | Prisma.ProblemDefaultArgs<ExtArgs>
+  contest?: boolean | Prisma.Submission$contestArgs<ExtArgs>
+  user?: boolean | Prisma.Submission$userArgs<ExtArgs>
 }
 
 export type $SubmissionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Submission"
   objects: {
     problem: Prisma.$ProblemPayload<ExtArgs>
+    contest: Prisma.$ContestPayload<ExtArgs> | null
+    user: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     problemId: number
+    contestId: number | null
+    participantName: string
+    userId: number | null
     language: string
     code: string
     status: string
@@ -971,6 +1375,8 @@ readonly fields: SubmissionFieldRefs;
 export interface Prisma__SubmissionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   problem<T extends Prisma.ProblemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProblemDefaultArgs<ExtArgs>>): Prisma.Prisma__ProblemClient<runtime.Types.Result.GetResult<Prisma.$ProblemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  contest<T extends Prisma.Submission$contestArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Submission$contestArgs<ExtArgs>>): Prisma.Prisma__ContestClient<runtime.Types.Result.GetResult<Prisma.$ContestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  user<T extends Prisma.Submission$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Submission$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1002,6 +1408,9 @@ export interface Prisma__SubmissionClient<T, Null = never, ExtArgs extends runti
 export interface SubmissionFieldRefs {
   readonly id: Prisma.FieldRef<"Submission", 'Int'>
   readonly problemId: Prisma.FieldRef<"Submission", 'Int'>
+  readonly contestId: Prisma.FieldRef<"Submission", 'Int'>
+  readonly participantName: Prisma.FieldRef<"Submission", 'String'>
+  readonly userId: Prisma.FieldRef<"Submission", 'Int'>
   readonly language: Prisma.FieldRef<"Submission", 'String'>
   readonly code: Prisma.FieldRef<"Submission", 'String'>
   readonly status: Prisma.FieldRef<"Submission", 'String'>
@@ -1404,6 +1813,44 @@ export type SubmissionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Submissions to delete.
    */
   limit?: number
+}
+
+/**
+ * Submission.contest
+ */
+export type Submission$contestArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Contest
+   */
+  select?: Prisma.ContestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Contest
+   */
+  omit?: Prisma.ContestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContestInclude<ExtArgs> | null
+  where?: Prisma.ContestWhereInput
+}
+
+/**
+ * Submission.user
+ */
+export type Submission$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

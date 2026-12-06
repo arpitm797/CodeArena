@@ -1,0 +1,43 @@
+[
+  {
+    "title": "Reverse a String",
+    "description": "Given a word, print its characters in reverse order.\n\nInput\nA single word with no spaces.\n\nOutput\nPrint the reversed word.\n\nConstraints\n1 <= word length <= 1000",
+    "difficulty": "Easy",
+    "testCases": [
+      { "input": "hello", "expectedOutput": "olleh" },
+      { "input": "codeforces", "expectedOutput": "secrofedoc" },
+      { "input": "a", "expectedOutput": "a" }
+    ]
+  },
+  {
+    "title": "Container With Most Water",
+    "description": "You are given n non-negative integers. The integer at index i represents a vertical line at position i. Choose two lines that, together with the x-axis, hold the most water. Print the maximum area.\n\nInput\nThe first line contains n. The second line contains n space-separated heights.\n\nOutput\nPrint the maximum amount of water.\n\nConstraints\n2 <= n <= 100000\n0 <= height[i] <= 10000",
+    "difficulty": "Medium",
+    "testCases": [
+      { "input": "9\n1 8 6 2 5 4 8 3 7", "expectedOutput": "49" },
+      { "input": "4\n1 1 1 1", "expectedOutput": "3" },
+      { "input": "2\n1 1", "expectedOutput": "1" }
+    ]
+  },
+  {
+    "title": "Climbing Stairs",
+    "description": "You are climbing a staircase with n steps. Each time you may climb either one or two steps. Print the number of distinct ways to reach the top.\n\nInput\nA single integer n.\n\nOutput\nPrint the number of distinct ways.\n\nConstraints\n0 <= n <= 45",
+    "difficulty": "Easy",
+    "testCases": [
+      { "input": "2", "expectedOutput": "2" },
+      { "input": "3", "expectedOutput": "3" },
+      { "input": "5", "expectedOutput": "8" },
+      { "input": "0", "expectedOutput": "1" }
+    ]
+  },
+  {
+    "title": "Contains Duplicate",
+    "description": "Given an integer array, determine whether any value appears at least twice. Print true if a duplicate exists; otherwise print false.\n\nInput\nThe first line contains n. The second line contains n space-separated integers.\n\nOutput\nPrint true or false in lowercase.\n\nConstraints\n1 <= n <= 100000\n-1000000000 <= values[i] <= 1000000000",
+    "difficulty": "Easy",
+    "testCases": [
+      { "input": "4\n1 2 3 1", "expectedOutput": "true" },
+      { "input": "4\n1 2 3 4", "expectedOutput": "false" },
+      { "input": "5\n1 1 2 3 4", "expectedOutput": "true" }
+    ]
+  }
+]

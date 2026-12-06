@@ -39,6 +39,9 @@ export type ProblemMinAggregateOutputType = {
   title: string | null
   description: string | null
   difficulty: string | null
+  isActive: boolean | null
+  sampleInput: string | null
+  sampleOutput: string | null
   createdAt: Date | null
 }
 
@@ -47,6 +50,9 @@ export type ProblemMaxAggregateOutputType = {
   title: string | null
   description: string | null
   difficulty: string | null
+  isActive: boolean | null
+  sampleInput: string | null
+  sampleOutput: string | null
   createdAt: Date | null
 }
 
@@ -55,6 +61,9 @@ export type ProblemCountAggregateOutputType = {
   title: number
   description: number
   difficulty: number
+  isActive: number
+  sampleInput: number
+  sampleOutput: number
   createdAt: number
   _all: number
 }
@@ -73,6 +82,9 @@ export type ProblemMinAggregateInputType = {
   title?: true
   description?: true
   difficulty?: true
+  isActive?: true
+  sampleInput?: true
+  sampleOutput?: true
   createdAt?: true
 }
 
@@ -81,6 +93,9 @@ export type ProblemMaxAggregateInputType = {
   title?: true
   description?: true
   difficulty?: true
+  isActive?: true
+  sampleInput?: true
+  sampleOutput?: true
   createdAt?: true
 }
 
@@ -89,6 +104,9 @@ export type ProblemCountAggregateInputType = {
   title?: true
   description?: true
   difficulty?: true
+  isActive?: true
+  sampleInput?: true
+  sampleOutput?: true
   createdAt?: true
   _all?: true
 }
@@ -184,6 +202,9 @@ export type ProblemGroupByOutputType = {
   title: string
   description: string
   difficulty: string
+  isActive: boolean
+  sampleInput: string | null
+  sampleOutput: string | null
   createdAt: Date
   _count: ProblemCountAggregateOutputType | null
   _avg: ProblemAvgAggregateOutputType | null
@@ -215,9 +236,13 @@ export type ProblemWhereInput = {
   title?: Prisma.StringFilter<"Problem"> | string
   description?: Prisma.StringFilter<"Problem"> | string
   difficulty?: Prisma.StringFilter<"Problem"> | string
+  isActive?: Prisma.BoolFilter<"Problem"> | boolean
+  sampleInput?: Prisma.StringNullableFilter<"Problem"> | string | null
+  sampleOutput?: Prisma.StringNullableFilter<"Problem"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Problem"> | Date | string
   testCases?: Prisma.TestCaseListRelationFilter
   submissions?: Prisma.SubmissionListRelationFilter
+  contests?: Prisma.ContestProblemListRelationFilter
 }
 
 export type ProblemOrderByWithRelationInput = {
@@ -225,9 +250,13 @@ export type ProblemOrderByWithRelationInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  sampleInput?: Prisma.SortOrderInput | Prisma.SortOrder
+  sampleOutput?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   testCases?: Prisma.TestCaseOrderByRelationAggregateInput
   submissions?: Prisma.SubmissionOrderByRelationAggregateInput
+  contests?: Prisma.ContestProblemOrderByRelationAggregateInput
 }
 
 export type ProblemWhereUniqueInput = Prisma.AtLeast<{
@@ -238,9 +267,13 @@ export type ProblemWhereUniqueInput = Prisma.AtLeast<{
   title?: Prisma.StringFilter<"Problem"> | string
   description?: Prisma.StringFilter<"Problem"> | string
   difficulty?: Prisma.StringFilter<"Problem"> | string
+  isActive?: Prisma.BoolFilter<"Problem"> | boolean
+  sampleInput?: Prisma.StringNullableFilter<"Problem"> | string | null
+  sampleOutput?: Prisma.StringNullableFilter<"Problem"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Problem"> | Date | string
   testCases?: Prisma.TestCaseListRelationFilter
   submissions?: Prisma.SubmissionListRelationFilter
+  contests?: Prisma.ContestProblemListRelationFilter
 }, "id">
 
 export type ProblemOrderByWithAggregationInput = {
@@ -248,6 +281,9 @@ export type ProblemOrderByWithAggregationInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  sampleInput?: Prisma.SortOrderInput | Prisma.SortOrder
+  sampleOutput?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.ProblemCountOrderByAggregateInput
   _avg?: Prisma.ProblemAvgOrderByAggregateInput
@@ -264,6 +300,9 @@ export type ProblemScalarWhereWithAggregatesInput = {
   title?: Prisma.StringWithAggregatesFilter<"Problem"> | string
   description?: Prisma.StringWithAggregatesFilter<"Problem"> | string
   difficulty?: Prisma.StringWithAggregatesFilter<"Problem"> | string
+  isActive?: Prisma.BoolWithAggregatesFilter<"Problem"> | boolean
+  sampleInput?: Prisma.StringNullableWithAggregatesFilter<"Problem"> | string | null
+  sampleOutput?: Prisma.StringNullableWithAggregatesFilter<"Problem"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Problem"> | Date | string
 }
 
@@ -271,9 +310,13 @@ export type ProblemCreateInput = {
   title: string
   description: string
   difficulty: string
+  isActive?: boolean
+  sampleInput?: string | null
+  sampleOutput?: string | null
   createdAt?: Date | string
   testCases?: Prisma.TestCaseCreateNestedManyWithoutProblemInput
   submissions?: Prisma.SubmissionCreateNestedManyWithoutProblemInput
+  contests?: Prisma.ContestProblemCreateNestedManyWithoutProblemInput
 }
 
 export type ProblemUncheckedCreateInput = {
@@ -281,18 +324,26 @@ export type ProblemUncheckedCreateInput = {
   title: string
   description: string
   difficulty: string
+  isActive?: boolean
+  sampleInput?: string | null
+  sampleOutput?: string | null
   createdAt?: Date | string
   testCases?: Prisma.TestCaseUncheckedCreateNestedManyWithoutProblemInput
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutProblemInput
+  contests?: Prisma.ContestProblemUncheckedCreateNestedManyWithoutProblemInput
 }
 
 export type ProblemUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sampleInput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sampleOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   testCases?: Prisma.TestCaseUpdateManyWithoutProblemNestedInput
   submissions?: Prisma.SubmissionUpdateManyWithoutProblemNestedInput
+  contests?: Prisma.ContestProblemUpdateManyWithoutProblemNestedInput
 }
 
 export type ProblemUncheckedUpdateInput = {
@@ -300,9 +351,13 @@ export type ProblemUncheckedUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sampleInput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sampleOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   testCases?: Prisma.TestCaseUncheckedUpdateManyWithoutProblemNestedInput
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutProblemNestedInput
+  contests?: Prisma.ContestProblemUncheckedUpdateManyWithoutProblemNestedInput
 }
 
 export type ProblemCreateManyInput = {
@@ -310,6 +365,9 @@ export type ProblemCreateManyInput = {
   title: string
   description: string
   difficulty: string
+  isActive?: boolean
+  sampleInput?: string | null
+  sampleOutput?: string | null
   createdAt?: Date | string
 }
 
@@ -317,6 +375,9 @@ export type ProblemUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sampleInput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sampleOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -325,6 +386,9 @@ export type ProblemUncheckedUpdateManyInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sampleInput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sampleOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -333,6 +397,9 @@ export type ProblemCountOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  sampleInput?: Prisma.SortOrder
+  sampleOutput?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -345,6 +412,9 @@ export type ProblemMaxOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  sampleInput?: Prisma.SortOrder
+  sampleOutput?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -353,6 +423,9 @@ export type ProblemMinOrderByAggregateInput = {
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  sampleInput?: Prisma.SortOrder
+  sampleOutput?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -367,6 +440,14 @@ export type ProblemScalarRelationFilter = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -395,6 +476,20 @@ export type ProblemUpdateOneRequiredWithoutTestCasesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProblemUpdateToOneWithWhereWithoutTestCasesInput, Prisma.ProblemUpdateWithoutTestCasesInput>, Prisma.ProblemUncheckedUpdateWithoutTestCasesInput>
 }
 
+export type ProblemCreateNestedOneWithoutContestsInput = {
+  create?: Prisma.XOR<Prisma.ProblemCreateWithoutContestsInput, Prisma.ProblemUncheckedCreateWithoutContestsInput>
+  connectOrCreate?: Prisma.ProblemCreateOrConnectWithoutContestsInput
+  connect?: Prisma.ProblemWhereUniqueInput
+}
+
+export type ProblemUpdateOneRequiredWithoutContestsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProblemCreateWithoutContestsInput, Prisma.ProblemUncheckedCreateWithoutContestsInput>
+  connectOrCreate?: Prisma.ProblemCreateOrConnectWithoutContestsInput
+  upsert?: Prisma.ProblemUpsertWithoutContestsInput
+  connect?: Prisma.ProblemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProblemUpdateToOneWithWhereWithoutContestsInput, Prisma.ProblemUpdateWithoutContestsInput>, Prisma.ProblemUncheckedUpdateWithoutContestsInput>
+}
+
 export type ProblemCreateNestedOneWithoutSubmissionsInput = {
   create?: Prisma.XOR<Prisma.ProblemCreateWithoutSubmissionsInput, Prisma.ProblemUncheckedCreateWithoutSubmissionsInput>
   connectOrCreate?: Prisma.ProblemCreateOrConnectWithoutSubmissionsInput
@@ -413,8 +508,12 @@ export type ProblemCreateWithoutTestCasesInput = {
   title: string
   description: string
   difficulty: string
+  isActive?: boolean
+  sampleInput?: string | null
+  sampleOutput?: string | null
   createdAt?: Date | string
   submissions?: Prisma.SubmissionCreateNestedManyWithoutProblemInput
+  contests?: Prisma.ContestProblemCreateNestedManyWithoutProblemInput
 }
 
 export type ProblemUncheckedCreateWithoutTestCasesInput = {
@@ -422,8 +521,12 @@ export type ProblemUncheckedCreateWithoutTestCasesInput = {
   title: string
   description: string
   difficulty: string
+  isActive?: boolean
+  sampleInput?: string | null
+  sampleOutput?: string | null
   createdAt?: Date | string
   submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutProblemInput
+  contests?: Prisma.ContestProblemUncheckedCreateNestedManyWithoutProblemInput
 }
 
 export type ProblemCreateOrConnectWithoutTestCasesInput = {
@@ -446,8 +549,12 @@ export type ProblemUpdateWithoutTestCasesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sampleInput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sampleOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.SubmissionUpdateManyWithoutProblemNestedInput
+  contests?: Prisma.ContestProblemUpdateManyWithoutProblemNestedInput
 }
 
 export type ProblemUncheckedUpdateWithoutTestCasesInput = {
@@ -455,7 +562,77 @@ export type ProblemUncheckedUpdateWithoutTestCasesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sampleInput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sampleOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutProblemNestedInput
+  contests?: Prisma.ContestProblemUncheckedUpdateManyWithoutProblemNestedInput
+}
+
+export type ProblemCreateWithoutContestsInput = {
+  title: string
+  description: string
+  difficulty: string
+  isActive?: boolean
+  sampleInput?: string | null
+  sampleOutput?: string | null
+  createdAt?: Date | string
+  testCases?: Prisma.TestCaseCreateNestedManyWithoutProblemInput
+  submissions?: Prisma.SubmissionCreateNestedManyWithoutProblemInput
+}
+
+export type ProblemUncheckedCreateWithoutContestsInput = {
+  id?: number
+  title: string
+  description: string
+  difficulty: string
+  isActive?: boolean
+  sampleInput?: string | null
+  sampleOutput?: string | null
+  createdAt?: Date | string
+  testCases?: Prisma.TestCaseUncheckedCreateNestedManyWithoutProblemInput
+  submissions?: Prisma.SubmissionUncheckedCreateNestedManyWithoutProblemInput
+}
+
+export type ProblemCreateOrConnectWithoutContestsInput = {
+  where: Prisma.ProblemWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProblemCreateWithoutContestsInput, Prisma.ProblemUncheckedCreateWithoutContestsInput>
+}
+
+export type ProblemUpsertWithoutContestsInput = {
+  update: Prisma.XOR<Prisma.ProblemUpdateWithoutContestsInput, Prisma.ProblemUncheckedUpdateWithoutContestsInput>
+  create: Prisma.XOR<Prisma.ProblemCreateWithoutContestsInput, Prisma.ProblemUncheckedCreateWithoutContestsInput>
+  where?: Prisma.ProblemWhereInput
+}
+
+export type ProblemUpdateToOneWithWhereWithoutContestsInput = {
+  where?: Prisma.ProblemWhereInput
+  data: Prisma.XOR<Prisma.ProblemUpdateWithoutContestsInput, Prisma.ProblemUncheckedUpdateWithoutContestsInput>
+}
+
+export type ProblemUpdateWithoutContestsInput = {
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  difficulty?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sampleInput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sampleOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  testCases?: Prisma.TestCaseUpdateManyWithoutProblemNestedInput
+  submissions?: Prisma.SubmissionUpdateManyWithoutProblemNestedInput
+}
+
+export type ProblemUncheckedUpdateWithoutContestsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  difficulty?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sampleInput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sampleOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  testCases?: Prisma.TestCaseUncheckedUpdateManyWithoutProblemNestedInput
   submissions?: Prisma.SubmissionUncheckedUpdateManyWithoutProblemNestedInput
 }
 
@@ -463,8 +640,12 @@ export type ProblemCreateWithoutSubmissionsInput = {
   title: string
   description: string
   difficulty: string
+  isActive?: boolean
+  sampleInput?: string | null
+  sampleOutput?: string | null
   createdAt?: Date | string
   testCases?: Prisma.TestCaseCreateNestedManyWithoutProblemInput
+  contests?: Prisma.ContestProblemCreateNestedManyWithoutProblemInput
 }
 
 export type ProblemUncheckedCreateWithoutSubmissionsInput = {
@@ -472,8 +653,12 @@ export type ProblemUncheckedCreateWithoutSubmissionsInput = {
   title: string
   description: string
   difficulty: string
+  isActive?: boolean
+  sampleInput?: string | null
+  sampleOutput?: string | null
   createdAt?: Date | string
   testCases?: Prisma.TestCaseUncheckedCreateNestedManyWithoutProblemInput
+  contests?: Prisma.ContestProblemUncheckedCreateNestedManyWithoutProblemInput
 }
 
 export type ProblemCreateOrConnectWithoutSubmissionsInput = {
@@ -496,8 +681,12 @@ export type ProblemUpdateWithoutSubmissionsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sampleInput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sampleOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   testCases?: Prisma.TestCaseUpdateManyWithoutProblemNestedInput
+  contests?: Prisma.ContestProblemUpdateManyWithoutProblemNestedInput
 }
 
 export type ProblemUncheckedUpdateWithoutSubmissionsInput = {
@@ -505,8 +694,12 @@ export type ProblemUncheckedUpdateWithoutSubmissionsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   difficulty?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sampleInput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sampleOutput?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   testCases?: Prisma.TestCaseUncheckedUpdateManyWithoutProblemNestedInput
+  contests?: Prisma.ContestProblemUncheckedUpdateManyWithoutProblemNestedInput
 }
 
 
@@ -517,11 +710,13 @@ export type ProblemUncheckedUpdateWithoutSubmissionsInput = {
 export type ProblemCountOutputType = {
   testCases: number
   submissions: number
+  contests: number
 }
 
 export type ProblemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   testCases?: boolean | ProblemCountOutputTypeCountTestCasesArgs
   submissions?: boolean | ProblemCountOutputTypeCountSubmissionsArgs
+  contests?: boolean | ProblemCountOutputTypeCountContestsArgs
 }
 
 /**
@@ -548,15 +743,26 @@ export type ProblemCountOutputTypeCountSubmissionsArgs<ExtArgs extends runtime.T
   where?: Prisma.SubmissionWhereInput
 }
 
+/**
+ * ProblemCountOutputType without action
+ */
+export type ProblemCountOutputTypeCountContestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ContestProblemWhereInput
+}
+
 
 export type ProblemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
   description?: boolean
   difficulty?: boolean
+  isActive?: boolean
+  sampleInput?: boolean
+  sampleOutput?: boolean
   createdAt?: boolean
   testCases?: boolean | Prisma.Problem$testCasesArgs<ExtArgs>
   submissions?: boolean | Prisma.Problem$submissionsArgs<ExtArgs>
+  contests?: boolean | Prisma.Problem$contestsArgs<ExtArgs>
   _count?: boolean | Prisma.ProblemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["problem"]>
 
@@ -565,6 +771,9 @@ export type ProblemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   title?: boolean
   description?: boolean
   difficulty?: boolean
+  isActive?: boolean
+  sampleInput?: boolean
+  sampleOutput?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["problem"]>
 
@@ -573,6 +782,9 @@ export type ProblemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   title?: boolean
   description?: boolean
   difficulty?: boolean
+  isActive?: boolean
+  sampleInput?: boolean
+  sampleOutput?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["problem"]>
 
@@ -581,13 +793,17 @@ export type ProblemSelectScalar = {
   title?: boolean
   description?: boolean
   difficulty?: boolean
+  isActive?: boolean
+  sampleInput?: boolean
+  sampleOutput?: boolean
   createdAt?: boolean
 }
 
-export type ProblemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "difficulty" | "createdAt", ExtArgs["result"]["problem"]>
+export type ProblemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "difficulty" | "isActive" | "sampleInput" | "sampleOutput" | "createdAt", ExtArgs["result"]["problem"]>
 export type ProblemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   testCases?: boolean | Prisma.Problem$testCasesArgs<ExtArgs>
   submissions?: boolean | Prisma.Problem$submissionsArgs<ExtArgs>
+  contests?: boolean | Prisma.Problem$contestsArgs<ExtArgs>
   _count?: boolean | Prisma.ProblemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProblemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -598,12 +814,16 @@ export type $ProblemPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     testCases: Prisma.$TestCasePayload<ExtArgs>[]
     submissions: Prisma.$SubmissionPayload<ExtArgs>[]
+    contests: Prisma.$ContestProblemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     title: string
     description: string
     difficulty: string
+    isActive: boolean
+    sampleInput: string | null
+    sampleOutput: string | null
     createdAt: Date
   }, ExtArgs["result"]["problem"]>
   composites: {}
@@ -1001,6 +1221,7 @@ export interface Prisma__ProblemClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   testCases<T extends Prisma.Problem$testCasesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Problem$testCasesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TestCasePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   submissions<T extends Prisma.Problem$submissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Problem$submissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  contests<T extends Prisma.Problem$contestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Problem$contestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContestProblemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1034,6 +1255,9 @@ export interface ProblemFieldRefs {
   readonly title: Prisma.FieldRef<"Problem", 'String'>
   readonly description: Prisma.FieldRef<"Problem", 'String'>
   readonly difficulty: Prisma.FieldRef<"Problem", 'String'>
+  readonly isActive: Prisma.FieldRef<"Problem", 'Boolean'>
+  readonly sampleInput: Prisma.FieldRef<"Problem", 'String'>
+  readonly sampleOutput: Prisma.FieldRef<"Problem", 'String'>
   readonly createdAt: Prisma.FieldRef<"Problem", 'DateTime'>
 }
     
@@ -1473,6 +1697,30 @@ export type Problem$submissionsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.SubmissionScalarFieldEnum | Prisma.SubmissionScalarFieldEnum[]
+}
+
+/**
+ * Problem.contests
+ */
+export type Problem$contestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ContestProblem
+   */
+  select?: Prisma.ContestProblemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ContestProblem
+   */
+  omit?: Prisma.ContestProblemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContestProblemInclude<ExtArgs> | null
+  where?: Prisma.ContestProblemWhereInput
+  orderBy?: Prisma.ContestProblemOrderByWithRelationInput | Prisma.ContestProblemOrderByWithRelationInput[]
+  cursor?: Prisma.ContestProblemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ContestProblemScalarFieldEnum | Prisma.ContestProblemScalarFieldEnum[]
 }
 
 /**

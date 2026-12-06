@@ -2,7 +2,10 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
 export default async function ProblemsPage() {
-  const problems = await prisma.problem.findMany();
+  const problems = await prisma.problem.findMany({
+    where: { isActive: true },
+    orderBy: { id: "asc" },
+  });
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
@@ -13,7 +16,7 @@ export default async function ProblemsPage() {
       </p>
 
       <div className="mt-8 overflow-hidden rounded-lg border">
-        {problems.map((problem) => (
+        {problems.map((problem, index) => (
           <div
             key={problem.id}
             className="flex items-center justify-between border-b p-5 last:border-b-0"
@@ -23,7 +26,7 @@ export default async function ProblemsPage() {
                 href={`/problems/${problem.id}`}
                 className="font-medium hover:underline"
               >
-                {problem.id}. {problem.title}
+                {index + 1}. {problem.title}
               </Link>
             </div>
 

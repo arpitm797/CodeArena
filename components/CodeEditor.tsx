@@ -4,20 +4,48 @@ import { useState } from "react";
 import Editor from "@monaco-editor/react";
 
 const starterCode = {
-  javascript: "// Write your JavaScript solution here",
-  python: "# Write your Python solution here",
-  cpp: "// Write your C++ solution here",
+  javascript: `const fs = require("fs");
+const input = fs.readFileSync(0, "utf8").trim().split(/\\s+/);
+
+// Parse the input and write your solution here.
+console.log(input.join(" "));`,
+  python: `import sys
+
+def solve():
+    data = sys.stdin.buffer.read().split()
+    # TODO: Parse the input and implement your solution.
+    # TODO: Print the result.
+    return
+
+if __name__ == "__main__":
+    solve()`,
+  cpp: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    // Read input and write your solution here.
+    string token;
+    while (cin >> token) cout << token << ' ';
+    return 0;
+}`,
 };
 type CodeEditorProps = {
   problemId: number;
+  sampleInput: string;
+  sampleOutput: string;
 };
 
 export default function CodeEditor({
   problemId,
+  sampleInput,
+  sampleOutput,
 }: CodeEditorProps) {
   const [language, setLanguage] = useState("javascript");
   const [code, setCode] = useState(starterCode.javascript);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(sampleInput);
   const [output, setOutput] = useState("");
 
   function handleLanguageChange(
@@ -27,14 +55,17 @@ export default function CodeEditor({
 
     setLanguage(newLanguage);
 
-    setCode(
-      starterCode[newLanguage as keyof typeof starterCode]
-    );
+    const nextCode = starterCode[newLanguage as keyof typeof starterCode];
+    setCode(nextCode);
 
     setOutput("");
   }
 
   async function handleRun() {
+    if (!input.trim()) {
+      setOutput("No input provided. Use the sample input or enter test input below.");
+      return;
+    }
     try {
       setOutput("Running...");
 
@@ -103,7 +134,7 @@ export default function CodeEditor({
           className="rounded border bg-white px-3 py-2 text-sm"
         >
           <option value="javascript">JavaScript</option>
-          <option value="python">Python</option>
+          <option value="python">Python 3</option>
           <option value="cpp">C++</option>
         </select>
 
@@ -141,17 +172,25 @@ export default function CodeEditor({
 
       {/* Input */}
       <div className="border-t p-4">
-        <h3 className="text-sm font-semibold">
-          Custom Input
-        </h3>
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-sm font-semibold">Input</h3>
+          <button type="button" onClick={() => setInput(sampleInput)} className="text-xs font-medium text-blue-700 hover:underline">Use sample</button>
+        </div>
 
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Enter input for your program..."
+          placeholder="Enter test input..."
           className="mt-2 h-24 w-full rounded border p-3 font-mono text-sm outline-none focus:ring-2"
         />
       </div>
+
+      {sampleOutput !== "" && (
+        <div className="border-t px-4 py-3 text-sm">
+          <span className="font-semibold">Expected output: </span>
+          <code className="whitespace-pre-wrap text-gray-700">{sampleOutput}</code>
+        </div>
+      )}
 
       {/* Output */}
       <div className="border-t bg-gray-50 p-4">
