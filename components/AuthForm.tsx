@@ -42,9 +42,9 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
   return (
     <div className="w-full max-w-md">
       <div className="rounded-2xl border bg-white p-7 shadow-sm">
-        <p className="text-sm font-medium text-blue-700">Codeforce account</p>
+        <p className="text-sm font-medium text-blue-700">CodeArena account</p>
         <h1 className="mt-2 text-3xl font-bold">{isSignup ? "Create your account" : "Welcome back"}</h1>
-        <p className="mt-2 text-sm text-gray-600">{isSignup ? "Join Codeforce to practice and compete." : "Sign in to continue practicing and competing."}</p>
+        <p className="mt-2 text-sm text-gray-600">{isSignup ? "Join CodeArena to practice and compete." : "Sign in to continue practicing and competing."}</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {isSignup && (
@@ -77,11 +77,11 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
         )}
 
         <p className="mt-5 text-center text-sm text-gray-600">
-          {isSignup ? "Already have an account? " : "New to Codeforce? "}
+          {isSignup ? "Already have an account? " : "New to CodeArena? "}
           <Link href={isSignup ? "/login" : "/signup"} className="font-semibold text-blue-700 hover:underline">{isSignup ? "Sign in" : "Create an account"}</Link>
         </p>
       </div>
-      <Link href="/" className="mt-5 block text-center text-sm text-gray-500 hover:underline">Back to Codeforce</Link>
+      <Link href="/" className="mt-5 block text-center text-sm text-gray-500 hover:underline">Back to CodeArena</Link>
     </div>
   );
 }

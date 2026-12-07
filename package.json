@@ -1,11 +1,12 @@
 {
-  "name": "codeforces-clone",
+  "name": "codearena",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "start:runner": "tsx runner/server.ts",
     "lint": "eslint",
     "seed:demo": "node prisma/seed-demo.cjs",
     "sync:catalog": "node prisma/sync-catalog.cjs",

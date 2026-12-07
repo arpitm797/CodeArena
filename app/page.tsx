@@ -60,7 +60,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-label="Codeforce at a glance" className="mt-6 grid gap-4 sm:grid-cols-2">
+      <section aria-label="CodeArena at a glance" className="mt-6 grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border bg-white p-5">
           <p className="text-sm text-gray-500">Active problems</p>
           <p className="mt-2 text-3xl font-bold">{problemCount}</p>

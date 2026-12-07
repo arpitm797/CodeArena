@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Codeforce — Practice and compete",
+  title: "CodeArena — Practice and compete",
   description: "Practice programming problems and compete in coding contests.",
 };
 

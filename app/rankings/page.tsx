@@ -50,7 +50,7 @@ export default async function RankingsPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-10">
       <div>
-        <p className="text-sm font-medium text-blue-700">Codeforce community</p>
+        <p className="text-sm font-medium text-blue-700">CodeArena community</p>
         <h1 className="mt-1 text-3xl font-bold">Rankings</h1>
         <p className="mt-2 text-gray-600">Earn points by solving problems: Easy 800, Medium 1,200, Hard 1,600.</p>
       </div>
